@@ -1,0 +1,94 @@
+:root{
+  --blue:      #527bbd;   /* jemdoc 钢蓝：标题 + 链接 */
+  --blue-hover:#3a5d96;
+  --text:      #1a1a1a;   /* 正文（近黑） */
+  --name:      #1a1a1a;   /* 菜单里的名字（黑） */
+  --menu-bg:   #f4f4f4;   /* 左侧菜单浅灰背景 */
+  --menu-line: #cccccc;   /* 菜单右边线 / 名字下横线 */
+  --rule:      #bcbcbc;   /* 标题下的横线 */
+  --serif: Georgia, "Times New Roman", Times, "Songti SC", "SimSun", serif;
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  background:#ffffff;          /* 正文区白色 */
+  color:var(--text);
+  font-family:var(--serif);
+  font-size:16px;
+  line-height:1.5;
+  display:flex;
+  min-height:100vh;
+}
+a{ color:var(--blue); text-decoration:none; }
+a:hover{ color:var(--blue-hover); text-decoration:underline; }
+
+/* ===== 左侧菜单（浅灰 + 右边线）===== */
+.sidebar{
+  width:200px; flex:0 0 200px;
+  background:var(--menu-bg);
+  border-right:1px solid var(--menu-line);
+  padding:14px 16px;
+}
+.sidebar .name{
+  display:block;
+  font-size:1.05rem; font-weight:700; color:var(--name);
+  margin:0 0 4px; padding-bottom:5px;
+  border-bottom:1px solid var(--menu-line);
+}
+.sidebar .name:hover{ text-decoration:none; }
+nav a{ display:block; font-size:1rem; line-height:1.85; color:var(--blue); }
+nav a.active{ text-decoration:underline; }
+
+/* ===== 右侧内容（白底）===== */
+.main{ flex:1; padding:24px 40px; }
+
+/* jemdoc 风格标题：钢蓝 + 下横线 */
+h1{
+  color:var(--blue); font-weight:700; font-size:1.7rem;
+  margin:0 0 14px; padding-bottom:4px; border-bottom:1px solid var(--rule);
+}
+h2{
+  color:var(--blue); font-weight:700; font-size:1.3rem;
+  margin:26px 0 10px; padding-bottom:3px; border-bottom:1px solid var(--rule);
+}
+h1.plain{ border-bottom:none; padding-bottom:0; margin-bottom:6px; }  /* Home 顶部姓名不加横线 */
+p{ margin:0 0 12px; }
+ul{ list-style-type:square; padding-left:1.6em; margin:8px 0 16px; }
+li{ margin-bottom:7px; }
+li::marker{ color:#333; }
+.abstract{ text-align:justify; }
+
+.subtitle{ color:#333; margin:0 0 12px; }
+
+/* 照片占位 */
+.photo{
+  float:right; width:165px; height:200px; margin:2px 0 14px 24px;
+  background:#ededed; border:1px solid var(--menu-line);
+  display:flex; align-items:center; justify-content:center;
+  color:#888; font-size:.9rem; text-align:center; object-fit:cover;
+}
+
+/* 论文列表：方块项目符号，按年份分组 */
+.pubyear{ list-style-type:square; padding-left:1.7em; margin:8px 0 20px; }
+.pubyear li{ margin-bottom:8px; }
+.pubyear li::marker{ color:#333; }
+.pubyear a{ color:var(--blue); font-weight:normal; }
+
+/* 详情页 */
+.authors{ color:var(--text); }
+.note{ color:#666; font-style:italic; }
+sup{ font-size:.7em; }
+.bibtex{
+  background:#fbfbdd; border:1px solid #dcdcb4; border-radius:2px;
+  padding:12px 16px; font-family:var(--serif);
+  font-size:.95rem; line-height:1.55; white-space:pre-wrap; color:#222;
+}
+.back{ margin-top:26px; font-size:.95rem; }
+
+/* ===== 手机适配 ===== */
+@media (max-width:680px){
+  body{ flex-direction:column; }
+  .sidebar{ width:100%; flex:none; border-right:none; border-bottom:1px solid var(--menu-line); padding:16px 18px 8px; }
+  .main{ padding:18px; }
+  .photo{ float:none; margin:0 0 14px; }
+}
