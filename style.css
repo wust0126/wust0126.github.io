@@ -92,3 +92,19 @@ sup{ font-size:.7em; }
   .main{ padding:18px; }
   .photo{ float:none; margin:0 0 14px; }
 }
+
+/* Updated research and publication sections */
+.main{max-width:1120px;width:100%;}
+.profile-links{margin:10px 0 18px;}
+.publications{padding-left:1.6em;margin:10px 0 16px;}
+.publications li{margin-bottom:16px;padding-left:3px;}
+.paper-title{font-weight:700;}
+.paper-links{font-size:.92rem;}
+.publications .note{font-size:.94rem;}
+@media (max-width:680px){.photo{width:140px;height:170px}.main{overflow-wrap:anywhere}}
+
+/* Unified paper detail presentation */
+.paper-detail h2 { margin-top: 24px; }
+.paper-detail ul { margin-bottom: 15px; }
+.paper-detail .abstract { text-align:justify; }
+.paper-detail .bibtex { display:block; overflow-x:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
